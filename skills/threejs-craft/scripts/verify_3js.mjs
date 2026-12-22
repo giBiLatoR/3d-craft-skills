@@ -277,6 +277,7 @@ async function main() {
       ...(process.platform === "win32" ? ["--use-angle=d3d11"] : []),
       "--ignore-gpu-blocklist",
       "--enable-webgl",
+      "--enable-unsafe-swiftshader", // software WebGL when there is no GPU (VM, WSL, CI)
       "--no-first-run",
       "--no-default-browser-check",
       "about:blank",
