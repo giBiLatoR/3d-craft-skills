@@ -127,4 +127,4 @@ Usual ports: llama.cpp and Basalt 8080, vLLM 8000, Ollama 11434, LM Studio 1234.
 
 MIT licensed. Forks, issues and PRs are welcome.
 
-[![GitHub stars](https://img.shields.io/github/stars/giBiLatoR/3d-craft-skills?style=social)](https://github.com/giBiLatoR/3d-craft-skills/stargazers) · [Star history](https://star-history.com/#giBiLatoR/3d-craft-skills&Date)
+[![GitHub stars](https://img.shields.io/github/stars/giBiLatoR/3d-craft-skills?style=social&label=Stars)](https://github.com/giBiLatoR/3d-craft-skills) · [Star history](https://star-history.com/#giBiLatoR/3d-craft-skills&Date)
