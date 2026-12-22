@@ -95,7 +95,6 @@ Usual ports: llama.cpp and Basalt 8080, vLLM 8000, Ollama 11434, LM Studio 1234.
 ## Live demos
 
 - [Lighthouse cove](https://gibilator.synology.me/Projects/glimmer-3d-showcase/demos/water-v4/index.html): the scene above. Drag to orbit.
-- [A little friend](https://gibilator.synology.me/Projects/a-little-friend/index.html): a one-piece SDF puppy. Built by Gemini Neon, a larger hosted model.
 
 ## Contributing
 
