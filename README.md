@@ -35,7 +35,34 @@ curl -fsSL https://raw.githubusercontent.com/giBiLatoR/3d-craft-skills/main/inst
 irm https://raw.githubusercontent.com/giBiLatoR/3d-craft-skills/main/install.ps1 | iex
 ```
 
-That covers every harness below. To install for just one, clone the repo and run `./install.sh --target claude` or `.\install.ps1 -Target claude`.
+Run it again to update.
+
+### Or let your agent do it
+
+Paste this into a frontier agent such as Claude Code, Codex or Antigravity:
+
+```text
+Set up https://github.com/giBiLatoR/3d-craft-skills in every coding harness on this machine.
+
+1. Read the README and the install script before you run anything.
+2. Find the harnesses I use, and where each one loads skills and global instructions from.
+   Check the docs for the installed versions instead of guessing.
+3. Install the three skills for each harness. If one already exists, show me the difference
+   and ask before replacing it. If a harness has no skills folder, point its rules file at
+   the SKILL.md files.
+4. Add the README's "3D work" block to each harness's global instructions. Change nothing
+   else in those files.
+5. Check the README's requirements. List what is missing and ask before installing it.
+6. If I run a local vision model, save its address and name as CRAFT_VISION_ENDPOINT and
+   CRAFT_VISION_MODEL so they survive a restart.
+7. Test it: a new session in each harness lists the three skills, and threejs_gate.py passes
+   on a small textured scene in a temp folder.
+8. Tell me what you changed, what you tested, what still needs me, and how to undo it.
+```
+
+### What goes where
+
+The one-line install covers every harness below. To install for just one, clone the repo and run `./install.sh --target claude` or `.\install.ps1 -Target claude`.
 
 | Harness | Target | Folder |
 |---|---|---|
