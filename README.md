@@ -127,4 +127,6 @@ Usual ports: llama.cpp and Basalt 8080, vLLM 8000, Ollama 11434, LM Studio 1234.
 
 MIT licensed. Forks, issues and PRs are welcome.
 
+Skills written with Gemini Neon, packaged with Claude Opus 5.6. Examples built by Muse Glimmer 1.5.
+
 [![GitHub stars](https://img.shields.io/github/stars/giBiLatoR/3d-craft-skills?style=social&label=Stars)](https://github.com/giBiLatoR/3d-craft-skills) · [Star history](https://star-history.com/#giBiLatoR/3d-craft-skills&Date)
