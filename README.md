@@ -113,7 +113,7 @@ Usual ports: llama.cpp and Basalt 8080, vLLM 8000, Ollama 11434, LM Studio 1234.
 | **Water and physics** | Gerstner waves, refraction, 4-point buoyancy, mooring ropes, repeatable collisions and pendulums | Sinking hull, detached rope |
 | **Rigging** | Planted two-bone IK walk for bipeds; gait recipes for dogs, monkeys and winged creatures | Buried feet, frozen limbs |
 
-**`sculta-craft`** builds detailed multi-part models: turned profiles, swept rails, real cut-outs, bevels. Its gate fails floating parts, leaky meshes, boxy shapes and low detail.
+**`sculta-craft`** builds detailed multi-part models: turned profiles, swept rails, real cut-outs, bevels. Its gate fails floating parts, leaky meshes, box-only models and low detail.
 
 **`blender-craft`** covers Cycles lighting, node textures, ocean and Mantaflow fluids, and IK armatures. One command turns any `.glb` into a studio shot like the two at the top. It has no gate yet.
 
