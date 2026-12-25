@@ -342,54 +342,92 @@ def enhance_materials(radius: float):
             nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
             continue
 
-        # 10. Limestone / Sandstone / Masonry / Bridge / Courtyard / Trim — Weathered Ashlar Stone + AO Crevices!
-        ns_macro = nt.nodes.new("ShaderNodeTexNoise")
-        ns_macro.inputs["Scale"].default_value = 9.0 * inv_r
-        ns_macro.inputs["Detail"].default_value = 8.0
-        ns_macro.inputs["Roughness"].default_value = 0.68
-        nt.links.new(wpos, ns_macro.inputs["Vector"])
+        # 10. Architectural Stone / Masonry / Limestone / Courtyard — Weathered Ashlar Stone + AO Crevices!
+        if any(k in name_l for k in ("stone", "masonry", "limestone", "sandstone", "brick", "concrete", "plaster", "bridge", "courtyard", "pave", "marble", "wall", "trim")):
+            ns_macro = nt.nodes.new("ShaderNodeTexNoise")
+            ns_macro.inputs["Scale"].default_value = 9.0 * inv_r
+            ns_macro.inputs["Detail"].default_value = 8.0
+            ns_macro.inputs["Roughness"].default_value = 0.68
+            nt.links.new(wpos, ns_macro.inputs["Vector"])
 
-        ns_fine = nt.nodes.new("ShaderNodeTexNoise")
-        ns_fine.inputs["Scale"].default_value = 45.0 * inv_r
-        ns_fine.inputs["Detail"].default_value = 6.0
-        nt.links.new(wpos, ns_fine.inputs["Vector"])
+            ns_fine = nt.nodes.new("ShaderNodeTexNoise")
+            ns_fine.inputs["Scale"].default_value = 45.0 * inv_r
+            ns_fine.inputs["Detail"].default_value = 6.0
+            nt.links.new(wpos, ns_fine.inputs["Vector"])
 
-        # Subtle fine ashlar horizontal coursing bands via Wave Z
-        course = nt.nodes.new("ShaderNodeTexWave")
-        course.wave_type = "BANDS"
-        course.bands_direction = "Z"
-        course.inputs["Scale"].default_value = 34.0 * inv_r
-        course.inputs["Distortion"].default_value = 0.45
-        nt.links.new(wpos, course.inputs["Vector"])
+            course = nt.nodes.new("ShaderNodeTexWave")
+            course.wave_type = "BANDS"
+            course.bands_direction = "Z"
+            course.inputs["Scale"].default_value = 34.0 * inv_r
+            course.inputs["Distortion"].default_value = 0.45
+            nt.links.new(wpos, course.inputs["Vector"])
 
-        c_var = mix_color_node(nt, "MIX", 0.5)
-        c_var.inputs["A"].default_value = (orig_col[0] * 0.74, orig_col[1] * 0.71, orig_col[2] * 0.66, 1.0)
-        c_var.inputs["B"].default_value = (min(1.0, orig_col[0] * 1.04), min(1.0, orig_col[1] * 1.02), min(1.0, orig_col[2] * 0.96), 1.0)
-        nt.links.new(ns_macro.outputs["Fac"], c_var.inputs["Factor"])
+            c_var = mix_color_node(nt, "MIX", 0.5)
+            c_var.inputs["A"].default_value = (orig_col[0] * 0.74, orig_col[1] * 0.71, orig_col[2] * 0.66, 1.0)
+            c_var.inputs["B"].default_value = (min(1.0, orig_col[0] * 1.04), min(1.0, orig_col[1] * 1.02), min(1.0, orig_col[2] * 0.96), 1.0)
+            nt.links.new(ns_macro.outputs["Fac"], c_var.inputs["Factor"])
 
-        c_course = mix_color_node(nt, "MULTIPLY", 0.07)
-        nt.links.new(c_var.outputs["Result"], c_course.inputs["A"])
-        nt.links.new(course.outputs["Color"], c_course.inputs["B"])
+            c_course = mix_color_node(nt, "MULTIPLY", 0.07)
+            nt.links.new(c_var.outputs["Result"], c_course.inputs["A"])
+            nt.links.new(course.outputs["Color"], c_course.inputs["B"])
 
-        nt.links.new(add_ao_multiply(nt, c_course.outputs["Result"], radius, 0.76, 0.045), bsdf.inputs["Base Color"])
+            nt.links.new(add_ao_multiply(nt, c_course.outputs["Result"], radius, 0.76, 0.045), bsdf.inputs["Base Color"])
 
-        b_mix = nt.nodes.new("ShaderNodeMath")
-        b_mix.operation = "MULTIPLY_ADD"
-        b_mix.inputs[1].default_value = 0.22
-        nt.links.new(course.outputs["Fac"], b_mix.inputs[0])
-        nt.links.new(ns_fine.outputs["Fac"], b_mix.inputs[2])
-        bump = nt.nodes.new("ShaderNodeBump")
-        bump.inputs["Strength"].default_value = 0.24
-        bump.inputs["Distance"].default_value = bump_dist * 0.9
-        nt.links.new(b_mix.outputs["Value"], bump.inputs["Height"])
-        nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+            b_mix = nt.nodes.new("ShaderNodeMath")
+            b_mix.operation = "MULTIPLY_ADD"
+            b_mix.inputs[1].default_value = 0.22
+            nt.links.new(course.outputs["Fac"], b_mix.inputs[0])
+            nt.links.new(ns_fine.outputs["Fac"], b_mix.inputs[2])
+            bump = nt.nodes.new("ShaderNodeBump")
+            bump.inputs["Strength"].default_value = 0.24
+            bump.inputs["Distance"].default_value = bump_dist * 0.9
+            nt.links.new(b_mix.outputs["Value"], bump.inputs["Height"])
+            nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 
-        base_r = max(0.55, bsdf.inputs["Roughness"].default_value)
+            base_r = max(0.55, bsdf.inputs["Roughness"].default_value)
+            mr = nt.nodes.new("ShaderNodeMapRange")
+            mr.inputs["To Min"].default_value = max(0.45, base_r - 0.12)
+            mr.inputs["To Max"].default_value = min(0.95, base_r + 0.08)
+            nt.links.new(ns_macro.outputs["Fac"], mr.inputs["Value"])
+            nt.links.new(mr.outputs["Result"], bsdf.inputs["Roughness"])
+            continue
+
+        # 11. Studio Props (Enamel, Lacquer, Porcelain, Rubber, Painted Panels, Plastic) — Clean PBR + AO Crevices!
+        ns_micro = nt.nodes.new("ShaderNodeTexNoise")
+        ns_micro.inputs["Scale"].default_value = 38.0 * inv_r
+        ns_micro.inputs["Detail"].default_value = 6.0
+        ns_micro.inputs["Roughness"].default_value = 0.55
+        nt.links.new(wpos, ns_micro.inputs["Vector"])
+
+        is_gloss = any(k in name_l for k in ("enamel", "paint", "lacquer", "porcelain", "ceramic", "cup", "gloss", "red", "white", "body"))
+        is_rubber = any(k in name_l for k in ("rubber", "tire", "tyre", "grip", "cord", "cable", "bakelite", "matte", "tread"))
+
+        base_node = nt.nodes.new("ShaderNodeRGB")
+        base_node.outputs["Color"].default_value = orig_col
+        nt.links.new(add_ao_multiply(nt, base_node.outputs["Color"], radius, 0.42, 0.04), bsdf.inputs["Base Color"])
+
+        base_r = bsdf.inputs["Roughness"].default_value
+        if is_gloss and "Coat Weight" in bsdf.inputs:
+            bsdf.inputs["Coat Weight"].default_value = 0.85
+            bsdf.inputs["Coat Roughness"].default_value = 0.06
+            bump_str = 0.025
+        elif is_rubber:
+            base_r = max(0.70, base_r)
+            bump_str = 0.14
+        else:
+            bump_str = 0.06
+
         mr = nt.nodes.new("ShaderNodeMapRange")
-        mr.inputs["To Min"].default_value = max(0.45, base_r - 0.12)
-        mr.inputs["To Max"].default_value = min(0.95, base_r + 0.08)
-        nt.links.new(ns_macro.outputs["Fac"], mr.inputs["Value"])
+        mr.inputs["To Min"].default_value = max(0.05, base_r - 0.06)
+        mr.inputs["To Max"].default_value = min(0.95, base_r + 0.06)
+        nt.links.new(ns_micro.outputs["Fac"], mr.inputs["Value"])
         nt.links.new(mr.outputs["Result"], bsdf.inputs["Roughness"])
+
+        bump = nt.nodes.new("ShaderNodeBump")
+        bump.inputs["Strength"].default_value = bump_str
+        bump.inputs["Distance"].default_value = bump_dist * 0.4
+        nt.links.new(ns_micro.outputs["Fac"], bump.inputs["Height"])
+        nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 
 
 def build_stage(bmin: Vector, bmax: Vector, add_plinth: bool, backdrop: str, azimuth_deg: float, elevation_deg: float):

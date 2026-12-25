@@ -4,10 +4,11 @@ Drop-in skills that get local LLMs to build proper 3D: detailed models, Three.js
 
 ![Espresso machine before and after](assets/compare-espresso.jpg)
 ![Mars rover before and after](assets/compare-rover.jpg)
+![Brass hurricane lantern before and after](assets/compare-lantern.jpg)
 ![Lighthouse cove before and after](assets/compare-water.jpg)
 ![Fantasy castle diorama before and after](assets/compare-castle.jpg)
 
-<sub>Everything above was built by Muse Glimmer 1.5 (30B) on one local GPU. The espresso machine and rover used the same one-line prompt on both sides. The cove on the right is a fourth build with more detailed prompts. The castle used a 2-image concept turnaround sheet and compares our first diorama gate (v5) against the anti-gaming fractured-cliff rules in v7. The numbers come from the gates in this repo.</sub>
+<sub>Everything above was built by Muse Glimmer 1.5 (30B) on one local GPU. The espresso machine, rover, and lantern compare no-skill baselines against `sculta-craft` v7 grounded on real photos fetched by `fetch_reference.py`. The cove on the right is a fourth build with more detailed prompts. The castle used a 2-image concept turnaround sheet and compares our first diorama gate (v5) against the anti-gaming fractured-cliff rules in v7. The numbers come from the gates in this repo.</sub>
 
 ## Why
 
