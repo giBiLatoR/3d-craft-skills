@@ -5,8 +5,9 @@ Drop-in skills that get local LLMs to build proper 3D: detailed models, Three.js
 ![Espresso machine before and after](assets/compare-espresso.jpg)
 ![Mars rover before and after](assets/compare-rover.jpg)
 ![Lighthouse cove before and after](assets/compare-water.jpg)
+![Fantasy castle diorama before and after](assets/compare-castle.jpg)
 
-<sub>Everything above was built by Muse Glimmer 1.5 (30B) on one local GPU. The espresso machine and rover used the same one-line prompt on both sides. The cove on the right is a fourth build with more detailed prompts. The numbers come from the gates in this repo.</sub>
+<sub>Everything above was built by Muse Glimmer 1.5 (30B) on one local GPU. The espresso machine and rover used the same one-line prompt on both sides. The cove on the right is a fourth build with more detailed prompts. The castle used a 2-image concept turnaround sheet and compares our first diorama gate (v5) against the anti-gaming fractured-cliff rules in v7. The numbers come from the gates in this repo.</sub>
 
 ## Why
 
@@ -113,15 +114,26 @@ Usual ports: llama.cpp and Basalt 8080, vLLM 8000, Ollama 11434, LM Studio 1234.
 | **Water and physics** | Gerstner waves, refraction, 4-point buoyancy, mooring ropes, repeatable collisions and pendulums | Sinking hull, detached rope |
 | **Rigging** | Planted two-bone IK walk for bipeds; gait recipes for dogs, monkeys and winged creatures | Buried feet, frozen limbs |
 
-**`sculta-craft`** builds detailed multi-part models: turned profiles, swept rails, real cut-outs, bevels. Its gate fails floating parts, leaky meshes, box-only models and low detail.
+**`sculta-craft`** builds detailed multi-part models and architectural dioramas: turned profiles, swept rails, real `cut()` arcades and vents, fractured `loft()` rock strata, and heavy `inst()` instancing. Its gate (`--tier prop|diorama`, auto-detecting `ref_sheet.jpg`, `ref_hero.png`, and `ref_4view.png`) fails floating parts, leaky meshes, box-only models, low detail, and straight-line pebble/tree spam. `blender_turntable.py` turns any `.glb` into a scale-normalized Cycles AO studio still (`--still`) or 360° turntable MP4 (`--turntable`, `--backdrop light|dark`, `--plinth`).
 
-**`blender-craft`** covers Cycles lighting, node textures, ocean and Mantaflow fluids, and IK armatures. One command turns any `.glb` into a studio shot like the two at the top. It has no gate yet.
+![Fantasy castle diorama: concept reference vs Gemini Neon with sculta-craft v7](assets/castle-diorama-ceiling.jpg)
+
+<sub>Same `sculta-craft` v7 + `blender_turntable.py` pipeline run with Gemini Neon against the same 2-image concept sheet (`52,048` unique tris, `1,302` instances, `0` raw boxes, `0` floating parts).</sub>
+
+**`blender-craft`** covers Cycles lighting, node textures, ocean and Mantaflow fluids, and IK armatures. One command turns any `.glb` into a studio shot like the ones at the top. It has no gate yet.
 
 **Still hard:** animal faces and fur. PRs that improve them are especially welcome.
 
 ## Live demos
 
+- [Interactive inspection studio](https://gibilator.synology.me/Projects/glimmer-3d-showcase/index.html): side-by-side 3D GLBs, Cycles stills, 360° turntables, and live WebGL builds.
 - [Lighthouse cove](https://gibilator.synology.me/Projects/glimmer-3d-showcase/demos/water-v4/index.html): the scene above. Drag to orbit.
+
+## Credits and inspiration
+
+- [`wrong-nebula/sculta`](https://github.com/wrong-nebula/sculta) — the pure-Rust headless 3D/CAD engine powering `sculta-craft`.
+- [`obra/superpowers`](https://github.com/obra/superpowers) — whose `verification-before-completion` discipline inspired our multi-pass verification gates.
+- [`@bebuu_ai`](https://x.com/bebuu_ai/status/2136449733040500809) — whose local Qwen4-35B + Sculta fantasy cliffside castle showcase inspired `--tier diorama`, 4-view reference grounding in `sculta_gate.py`, and plinth turntable rendering.
 
 ## Contributing
 
